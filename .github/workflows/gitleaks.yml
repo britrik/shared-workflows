@@ -21,6 +21,13 @@ on:
         description: SHA-256 of gitleaks_<version>_linux_x64.tar.gz (must match gitleaks-version)
         type: string
         default: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+      runner:
+        description: >-
+          Runner label for the scan job, e.g. a Namespace profile such as
+          namespace-profile-britrik. Must be a Linux x64 runner with git, curl,
+          jq and sha256sum (the gitleaks binary is linux_x64).
+        type: string
+        default: ubuntu-latest
 
 permissions:
   contents: read
@@ -30,7 +37,7 @@ jobs:
     name: Secret scan
     # A branch-deletion push has nothing to scan (and nothing to check out).
     if: github.event_name != 'push' || github.event.after != '0000000000000000000000000000000000000000'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 15
     steps:
       - name: Checkout (full history)

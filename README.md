@@ -14,6 +14,8 @@ Reusable GitHub Actions workflows for britrik repos.
 
 Merge commits are scanned with `--diff-merges=remerge`, so a secret added while resolving a conflict is caught.
 
+The scan job runs on `ubuntu-latest` unless the caller passes `with: runner: <label>` (for example a Namespace profile, `namespace-profile-britrik`). The runner must be Linux x64 with git, curl, jq and sha256sum.
+
 Findings are redacted; the job summary lists rule, file, line, commit and fingerprint only. The job fails when anything is found.
 
 Call it from a repo's `.github/workflows/gitleaks.yml`:
